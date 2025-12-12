@@ -1,0 +1,190 @@
+Enter password: ***************
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show data bases;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'data bases' at line 1
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+4 rows in set (0.01 sec)
+
+mysql> create database collage;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| collage            |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.00 sec)
+
+mysql> use collage;
+Database changed
+mysql> create table student(id int primary key,frist_name varchar(50),last_name varchar(50),dobdate,addmisation_year year);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',addmisation_year year)' at line 1
+mysql>  create table student(id int primary key,frist_name varchar(50),last_name varchar(50),dobdate,addmisation_year year
+    -> create table student(id_int primary key,frist_name varchar(50),last_name varchar(50),dobdate,admission_year year);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ',addmisation_year year
+create table student(id_int primary key,frist_name varcha' at line 1
+mysql> creat table student(id int primary key,frist_name varchar(50),last_name varchar(50),dobdate,admission_year year);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'creat table student(id int primary key,frist_name varchar(50),last_name varchar(' at line 1
+mysql> create table student(id int primary key,first_name varchar(50),last_name varchar(50),dob date,admission_year year);
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table student(id int primary key,first_name varchar(15),last_name varchar(15),dob date,admission_year year);
+ERROR 1050 (42S01): Table 'student' already exists
+mysql>
+mysql> create table student2(id int primary key,first_name varchar(15),last_name varchar(15),dob date,admission_year year);
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> atlter table student2 add(gender varchar(5));
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'atlter table student2 add(gender varchar(5))' at line 1
+mysql> alter table student2 add(gender varchar(5));
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> desc student2;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| id             | int         | NO   | PRI | NULL    |       |
+| first_name     | varchar(15) | YES  |     | NULL    |       |
+| last_name      | varchar(15) | YES  |     | NULL    |       |
+| dob            | date        | YES  |     | NULL    |       |
+| admission_year | year        | YES  |     | NULL    |       |
+| gender         | varchar(5)  | YES  |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+6 rows in set (0.02 sec)
+
+mysql> insert into student2 values(1,'isha','barwat','2006-01-22','2024','female');
+ERROR 1406 (22001): Data too long for column 'gender' at row 1
+mysql> inser into student2 values(1,'isha','barwat','2006-01-22','2024','f');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'inser into student2 values(1,'isha','barwat','2006-01-22','2024','f')' at line 1
+mysql> insert into stuent2 vaiues(1,'isha','barwat','2006-01-22',2024,'f');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'vaiues(1,'isha','barwat','2006-01-22',2024,'f')' at line 1
+mysql> insert into student2 values(1,'isha','barwat','2006-01-22',2024,'f');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from student2;
++----+------------+-----------+------------+----------------+--------+
+| id | first_name | last_name | dob        | admission_year | gender |
++----+------------+-----------+------------+----------------+--------+
+|  1 | isha       | barwat    | 2006-01-22 |           2024 | f      |
++----+------------+-----------+------------+----------------+--------+
+1 row in set (0.00 sec)
+
+mysql> create database employee;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| collage            |
+| employee           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+6 rows in set (0.00 sec)
+
+mysql> use employee;
+Database changed
+mysql> create table employee_detail(eid int primary key,ename varchar(50),esalary int,edob date,e_com_name varchar(50));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> select *from employee_detail;
+Empty set (0.02 sec)
+
+mysql> show tables;
++--------------------+
+| Tables_in_employee |
++--------------------+
+| employee_detail    |
++--------------------+
+1 row in set (0.03 sec)
+
+mysql> desc employee_detail;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| eid        | int         | NO   | PRI | NULL    |       |
+| ename      | varchar(50) | YES  |     | NULL    |       |
+| esalary    | int         | YES  |     | NULL    |       |
+| edob       | date        | YES  |     | NULL    |       |
+| e_com_name | varchar(50) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> insert into employee_detail(1,'isha','250000','2006-01-22','amazon');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '1,'isha','250000','2006-01-22','amazon')' at line 1
+mysql> inset into employee_detail values(1,'isha','250000','2006-01-22','amazon');
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'inset into employee_detail values(1,'isha','250000','2006-01-22','amazon')' at line 1
+mysql> insert into employee_detail values(1,'isha','250000','2006-01-22','amazon');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employee_detail;
++-----+-------+---------+------------+------------+
+| eid | ename | esalary | edob       | e_com_name |
++-----+-------+---------+------------+------------+
+|   1 | isha  |  250000 | 2006-01-22 | amazon     |
++-----+-------+---------+------------+------------+
+1 row in set (0.00 sec)
+
+mysql> show tables;
++--------------------+
+| Tables_in_employee |
++--------------------+
+| employee_detail    |
++--------------------+
+1 row in set (0.00 sec)
+
+mysql> create table student3(stud_id int primary key,stud_name varchar(50),stud_age int,stud_course varhar(50),stud_markes int);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'varhar(50),stud_markes int)' at line 1
+mysql>  create table student3(stud_id int primary key,stud_name varchar(50),stud_age int,stud_course varchar(50),stud_markes int);
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> insert into student3 values(1,'isha',19,'btech',50);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from student3;
++---------+-----------+----------+-------------+-------------+
+| stud_id | stud_name | stud_age | stud_course | stud_markes |
++---------+-----------+----------+-------------+-------------+
+|       1 | isha      |       19 | btech       |          50 |
++---------+-----------+----------+-------------+-------------+
+1 row in set (0.00 sec)
+
+mysql> insert into student3 values(2,'sneha',18,'mca',45);
+Query OK, 1 row affected (0.00 sec)
+
+mysql> select * from student3
+    -> select * from student3;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select * from student3' at line 2
+mysql> udate student3 set markes='80';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'udate student3 set markes='80'' at line 1
+mysql> udate student3 set markes=80 where id=1;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'udate student3 set markes=80 where id=1' at line 1
+mysql> delet from
